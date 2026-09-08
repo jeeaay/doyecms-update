@@ -1,0 +1,3 @@
+core/basic/Kernel.php
+core/init.php
+core/view/View.php
