@@ -1,3 +1,4 @@
+apps/admin/controller/system/UpgradeController.php
 apps/admin/view/default/content/exmessage.html
 apps/admin/view/default/member/comment.html
 apps/admin/view/default/member/member.html
