@@ -1,0 +1,3 @@
+apps/admin/view/default/member/comment.html
+apps/admin/view/default/member/member.html
+apps/admin/view/default/system/home.html
