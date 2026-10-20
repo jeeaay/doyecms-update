@@ -1,5 +1,0 @@
-apps/admin/controller/system/IpBlacklistController.php
-apps/admin/view/default/system/ipblacklist.html
-core/basic/IpBlacklist.php
-core/basic/Kernel.php
-core/init.php
