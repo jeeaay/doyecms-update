@@ -1,4 +1,6 @@
+apps/admin/controller/content/DeleCacheController.php
 apps/admin/controller/system/ApiKeyController.php
+apps/admin/controller/system/UpgradeController.php
 apps/admin/model/system/ApiKeyModel.php
 apps/admin/view/default/system/apikey.html
 apps/admin/view/default/system/config.html
