@@ -38,7 +38,7 @@ class UpgradeController extends Controller
         error_reporting(0);
         $this->applied_file = ROOT_PATH . '/update_apply.txt';
         $this->update_list_file = ROOT_PATH . '/update_list.txt';
-        $this->migration_dir = ROOT_PATH . '/data';
+        $this->migration_dir = $this->resolveMigrationDir();
 
         // 优先使用Gitee，失败时使用GitHub
         $this->current_repo = $this->gitee_repo;
@@ -49,11 +49,39 @@ class UpgradeController extends Controller
         }
     }
 
+    /**
+     * 自适应解析迁移 SQL 目录，兼容 ROOT_PATH 指向项目根或 www 子目录的部署
+     */
+    private function resolveMigrationDir()
+    {
+        $candidates = array(
+            ROOT_PATH . '/data',
+            ROOT_PATH . '/../data',
+            DOC_PATH . '/data',
+            DOC_PATH . '/../data'
+        );
+
+        foreach ($candidates as $dir) {
+            $normalized = str_replace('\\', '/', $dir);
+            if (is_dir($normalized)) {
+                $real = realpath($normalized);
+                if ($real !== false) {
+                    return str_replace('\\', '/', $real);
+                }
+                return $normalized;
+            }
+        }
+
+        // 全部不可用时退回默认路径，由调用方处理空列表
+        return ROOT_PATH . '/data';
+    }
+
     public function index()
     {
         $patches = $this->getPatchList();
         $this->assign('patches', $patches);
         $this->assign('migrations', $this->getMigrationList());
+        $this->assign('migration_dir', $this->migration_dir);
         $this->display('system/upgrade.html');
     }
 
@@ -293,7 +321,8 @@ class UpgradeController extends Controller
             $this->ensureMigrationLogTable($sqlite);
 
             foreach ($sqlFiles as $sqlFile) {
-                $sqlFilePath = ROOT_PATH . '/' . $sqlFile;
+                // 通过 migration_dir 定位真实文件，兼容 ROOT_PATH 指向 www 的部署
+                $sqlFilePath = $this->migration_dir . '/' . basename($sqlFile);
                 if (file_exists($sqlFilePath)) {
                     $sqlContent = file_get_contents($sqlFilePath);
                     if ($sqlContent) {
@@ -419,7 +448,8 @@ class UpgradeController extends Controller
         foreach ($files as $file) {
             $filename = basename($file);
             $log = isset($logs[$filename]) ? $logs[$filename] : null;
-            $list[] = array(
+            // 模板通过 [value->field] 访问，需返回对象
+            $list[] = (object) array(
                 'filename' => $filename,
                 'size' => filesize($file),
                 'mtime' => date('Y-m-d H:i:s', filemtime($file)),
@@ -433,7 +463,7 @@ class UpgradeController extends Controller
 
         // 按文件名排序，保证稳定
         usort($list, function ($a, $b) {
-            return strcmp($a['filename'], $b['filename']);
+            return strcmp($a->filename, $b->filename);
         });
 
         return $list;
@@ -483,8 +513,8 @@ class UpgradeController extends Controller
             $list = $this->getMigrationList();
             $pending = array();
             foreach ($list as $item) {
-                if ($item['status'] !== '1') {
-                    $pending[] = $item['filename'];
+                if ($item->status !== '1') {
+                    $pending[] = $item->filename;
                 }
             }
 

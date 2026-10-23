@@ -206,7 +206,7 @@
             <div class="layui-tab-item">
 
                 <div class="migration-info">
-                    <p><i class="layui-icon layui-icon-tips"></i> 用于补救在线更新时遗漏的 SQL 迁移。系统扫描 <code>data/migrate_*.sql</code>，并记录每个文件的执行情况。</p>
+                    <p><i class="layui-icon layui-icon-tips"></i> 用于补救在线更新时遗漏的 SQL 迁移。当前扫描目录：<code>{$migration_dir}</code>（匹配 <code>migrate_*.sql</code>），并记录每个文件的执行情况。</p>
                     <p style="margin-top:5px;">状态说明：<span class="migration-status-success">● 成功</span>　<span class="migration-status-fail">● 失败</span>　<span class="migration-status-pending">● 未执行</span>。迁移脚本均为幂等，可安全重复执行。</p>
                 </div>
 
@@ -234,7 +234,7 @@
                         </tr>
                     </thead>
                     <tbody id="migrationList">
-                        {if(isset($migrations) && $migrations)}
+                        {if([$migrations])}
                         {foreach $migrations(key,value)}
                         <tr data-filename="[value->filename]">
                             <td><code>[value->filename]</code></td>
@@ -243,17 +243,19 @@
                             <td class="col-status">
                                 {if($value->status == '1')}
                                 <span class="migration-status-success">成功</span>
-                                {elseif($value->status == '0')}
+                                {/if}
+                                {if($value->status == '0')}
                                 <span class="migration-status-fail">失败</span>
-                                {else}
+                                {/if}
+                                {if($value->status == '')}
                                 <span class="migration-status-pending">未执行</span>
                                 {/if}
                             </td>
                             <td class="col-source">
-                                {if($value->source == 'auto')}自动
-                                {elseif($value->source == 'manual')}手动
-                                {elseif($value->source == 'cli')}CLI
-                                {else}-{/if}
+                                {if($value->source == 'auto')}自动{/if}
+                                {if($value->source == 'manual')}手动{/if}
+                                {if($value->source == 'cli')}CLI{/if}
+                                {if($value->source == '')}-{/if}
                             </td>
                             <td class="col-patch">{if($value->patch_version)}[value->patch_version]{else}-{/if}</td>
                             <td class="col-runtime">{if($value->run_time)}[value->run_time]{else}-{/if}</td>
