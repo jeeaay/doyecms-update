@@ -680,13 +680,20 @@ class ParserModel extends Model
         return $result;
     }
 
-    // 上一篇内容
+    // 上一篇内容（排序规则：sorting 升序优先，sorting 相同按 id 升序；与历史 id 升序语义向后兼容）
     public function getContentPre($scode, $id)
     {
         $key = $scode . '_' . $id;
         if (! array_key_exists($key, $this->pre)) {
             $this->scodes = array();
             $scodes = $this->getSubScodes($scode);
+
+            // 取当前文章 sorting，作为元组比较基准
+            $cur_sorting = parent::table('ay_content')->where("id=" . intval($id))->value('sorting');
+            $cur_sorting = is_null($cur_sorting) ? 255 : intval($cur_sorting);
+
+            // 上一篇 = (sorting, id) 严格小于当前，按 sorting DESC, id DESC 取第一条
+            $tuple_where = "(a.sorting<$cur_sorting OR (a.sorting=$cur_sorting AND a.id<" . intval($id) . "))";
 
             $field = array(
                 'a.id',
@@ -713,25 +720,32 @@ class ParserModel extends Model
             );
 
             $this->pre[$key] = parent::table('ay_content a')->field($field)
-                ->where("a.id<$id")
+                ->where($tuple_where)
                 ->join($join)
                 ->in('a.scode', $scodes)
                 ->where("a.acode='" . get_lg() . "'")
                 ->where('a.status=1')
                 ->where("a.date<'" . date('Y-m-d H:i:s') . "'")
-                ->order('a.id DESC')
+                ->order('a.sorting DESC, a.id DESC')
                 ->find();
         }
         return $this->pre[$key];
     }
 
-    // 下一篇内容
+    // 下一篇内容（排序规则：sorting 升序优先，sorting 相同按 id 升序；与历史 id 升序语义向后兼容）
     public function getContentNext($scode, $id)
     {
         $key = $scode . '_' . $id;
         if (! array_key_exists($key, $this->next)) {
             $this->scodes = array();
             $scodes = $this->getSubScodes($scode);
+
+            // 取当前文章 sorting，作为元组比较基准
+            $cur_sorting = parent::table('ay_content')->where("id=" . intval($id))->value('sorting');
+            $cur_sorting = is_null($cur_sorting) ? 255 : intval($cur_sorting);
+
+            // 下一篇 = (sorting, id) 严格大于当前，按 sorting ASC, id ASC 取第一条
+            $tuple_where = "(a.sorting>$cur_sorting OR (a.sorting=$cur_sorting AND a.id>" . intval($id) . "))";
 
             $field = array(
                 'a.id',
@@ -758,13 +772,13 @@ class ParserModel extends Model
             );
 
             $this->next[$key] = parent::table('ay_content a')->field($field)
-                ->where("a.id>$id")
+                ->where($tuple_where)
                 ->join($join)
                 ->in('a.scode', $scodes)
                 ->where("a.acode='" . get_lg() . "'")
                 ->where('a.status=1')
                 ->where("a.date<'" . date('Y-m-d H:i:s') . "'")
-                ->order('a.id ASC')
+                ->order('a.sorting ASC, a.id ASC')
                 ->find();
         }
         return $this->next[$key];
