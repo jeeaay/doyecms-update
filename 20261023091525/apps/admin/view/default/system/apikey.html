@@ -1,0 +1,319 @@
+{include file='common/head.html'}
+
+<div class="layui-body">
+    {if([$list])}
+    <div class="layui-tab layui-tab-brief" lay-filter="tab">
+        <ul class="layui-tab-title">
+            <li class="layui-this" lay-id="t1">密钥列表</li>
+            <li lay-id="t2">新增密钥</li>
+            <li lay-id="t3">调用日志</li>
+        </ul>
+        <div class="layui-tab-content">
+
+            {if([$created])}
+            <div style="background:#f0f9eb;border:1px solid #67c23a;padding:15px 20px;margin:10px 0;border-radius:4px;">
+                <h3 style="color:#67c23a;margin-bottom:10px;"><i class="fa fa-key"></i> 密钥创建成功，请立即保存以下凭据！</h3>
+                <p style="margin-bottom:5px;"><strong>名称：</strong>{$created.name}</p>
+                <p style="margin-bottom:5px;"><strong>accessKey：</strong><code style="font-size:14px;">{$created.access_key}</code></p>
+                <p style="margin-bottom:5px;"><strong>secret：</strong><code style="font-size:14px;color:#e6a23c;">{$created.secret}</code></p>
+                <p style="color:#909399;margin-top:8px;">
+                    <i class="fa fa-exclamation-circle"></i>
+                    secret 仅在创建时展示这一次，关闭本页后将无法再次查看，请复制保存到安全的地方。
+                    签名算法：<code>signature = md5(md5(accessKey + secret + timestamp))</code>
+                </p>
+            </div>
+            {/if}
+
+            <div class="layui-tab-item layui-show">
+                <form action="{url./admin/ApiKey/index}" method="get" class="layui-form">
+                    <div class="layui-form-item nospace">
+                        <div class="layui-input-inline">
+                            {$pathinfo}
+                            <input type="text" name="keyword" value="{$keyword}" placeholder="搜索名称 / accessKey / 备注" class="layui-input">
+                        </div>
+                        <div class="layui-input-inline">
+                            <button class="layui-btn" lay-submit>搜索</button>
+                        </div>
+                    </div>
+                </form>
+
+                <table class="layui-table">
+                    <thead>
+                    <tr>
+                        <th>序号</th>
+                        <th>名称</th>
+                        <th>accessKey</th>
+                        <th>绑定用户</th>
+                        <th>区域</th>
+                        <th>状态</th>
+                        <th>调用次数</th>
+                        <th>最近调用</th>
+                        <th>过期时间</th>
+                        <th>备注</th>
+                        <th>操作</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {foreach $keys(key,value,num)}
+                    <tr>
+                        <td>[num]</td>
+                        <td>[value->name]</td>
+                        <td><code>[value->display_key]</code></td>
+                        <td>{if($value->bind_username)}[value->bind_username]{else}-{/if}</td>
+                        <td>[value->acodes]</td>
+                        <td>
+                            {if($value->status)}
+                            <a href="{url./admin/ApiKey/status/id/'.$value->id.'/value/0}"><i class='fa fa-toggle-on' title="点击停用"></i></a>
+                            {else}
+                            <a href="{url./admin/ApiKey/status/id/'.$value->id.'/value/1}"><i class='fa fa-toggle-off' title="点击启用"></i></a>
+                            {/if}
+                        </td>
+                        <td>[value->call_count]</td>
+                        <td>[value->last_time]</td>
+                        <td>{if($value->expire_time)}[value->expire_time]{else}长期有效{/if}</td>
+                        <td>[value->remark]</td>
+                        <td>
+                            <a href="{url./admin/ApiKey/log/keyid/'.$value->id.'}" title="调用日志"><i class='fa fa-file-text-o'></i></a>
+                            {fun=get_btn_del($value->id)}
+                            {fun=get_btn_mod($value->id)}
+                        </td>
+                    </tr>
+                    {/foreach}
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="layui-tab-item">
+                <form action="{url./admin/ApiKey/add}" method="post" class="layui-form">
+                    <input type="hidden" name="formcheck" value="{$formcheck}">
+
+                    <div class="layui-form-item">
+                        <label class="layui-form-label">密钥名称</label>
+                        <div class="layui-input-block">
+                            <input type="text" name="name" required lay-verify="required" placeholder="请输入密钥名称，如：小程序端" class="layui-input">
+                        </div>
+                    </div>
+
+                    <div class="layui-form-item">
+                        <label class="layui-form-label">绑定用户</label>
+                        <div class="layui-input-block">
+                            <select name="user_id">
+                                <option value="0">不绑定</option>
+                                {foreach $users(key,value)}
+                                <option value="[value->id]">[value->username]{if($value->realname)}（[value->realname]）{/if}</option>
+                                {/foreach}
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="layui-form-item">
+                        <label class="layui-form-label">授权区域</label>
+                        <div class="layui-input-block">
+                            <input type="text" name="acodes" value="cn" placeholder="多个区域用英文逗号分隔，如：cn,en，留空默认 cn" class="layui-input">
+                        </div>
+                    </div>
+
+                    <div class="layui-form-item">
+                        <label class="layui-form-label">状态</label>
+                        <div class="layui-input-block">
+                            <input type="radio" name="status" value="1" title="启用" checked="checked">
+                            <input type="radio" name="status" value="0" title="停用">
+                        </div>
+                    </div>
+
+                    <div class="layui-form-item">
+                        <label class="layui-form-label">过期时间</label>
+                        <div class="layui-input-block">
+                            <input type="text" name="expire_time" placeholder="留空为长期有效，格式：2026-12-31 23:59:59" class="layui-input">
+                        </div>
+                    </div>
+
+                    <div class="layui-form-item">
+                        <label class="layui-form-label">备注</label>
+                        <div class="layui-input-block">
+                            <textarea name="remark" class="layui-textarea" placeholder="请输入备注"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="layui-form-item">
+                        <div class="layui-input-block">
+                            <button class="layui-btn" lay-submit>立即提交</button>
+                            <button type="reset" class="layui-btn layui-btn-primary">重置</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="layui-tab-item">
+                <table class="layui-table">
+                    <thead>
+                    <tr>
+                        <th>序号</th>
+                        <th>密钥名称</th>
+                        <th>URI</th>
+                        <th>方法</th>
+                        <th>IP</th>
+                        <th>结果</th>
+                        <th>耗时(ms)</th>
+                        <th>时间</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {foreach $logs(key,value,num)}
+                    <tr>
+                        <td>[num]</td>
+                        <td>[value->key_name]</td>
+                        <td>[value->uri]</td>
+                        <td>[value->method]</td>
+                        <td>[value->user_ip]</td>
+                        <td>[value->result]</td>
+                        <td>[value->cost]</td>
+                        <td>[value->create_time]</td>
+                    </tr>
+                    {/foreach}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    {/if}
+
+    {if([$mod])}
+    <div class="layui-tab layui-tab-brief" lay-filter="tab">
+        <ul class="layui-tab-title">
+            <li class="layui-this">密钥修改</li>
+        </ul>
+        <div class="layui-tab-content">
+            <div class="layui-tab-item layui-show">
+                <form action="{url./admin/ApiKey/mod/id/'.[$get.id].'}{$backurl}" method="post" class="layui-form">
+                    <input type="hidden" name="formcheck" value="{$formcheck}">
+
+                    <div class="layui-form-item">
+                        <label class="layui-form-label">accessKey</label>
+                        <div class="layui-input-block" style="line-height:36px;">
+                            <code>{$key->display_key}</code>
+                            <span class="layui-form-mid layui-word-aux" style="float:none;">accessKey 与 secret 创建后不可修改</span>
+                        </div>
+                    </div>
+
+                    <div class="layui-form-item">
+                        <label class="layui-form-label">密钥名称</label>
+                        <div class="layui-input-block">
+                            <input type="text" name="name" value="{$key->name}" required lay-verify="required" class="layui-input">
+                        </div>
+                    </div>
+
+                    <div class="layui-form-item">
+                        <label class="layui-form-label">绑定用户</label>
+                        <div class="layui-input-block">
+                            <select name="user_id">
+                                <option value="0">不绑定</option>
+                                {foreach $users(key,value)}
+                                <option value="[value->id]" {if([$key->user_id]==$value->id)}selected{/if}>[value->username]{if($value->realname)}（[value->realname]）{/if}</option>
+                                {/foreach}
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="layui-form-item">
+                        <label class="layui-form-label">授权区域</label>
+                        <div class="layui-input-block">
+                            <input type="text" name="acodes" value="{$key->acodes}" placeholder="多个区域用英文逗号分隔" class="layui-input">
+                        </div>
+                    </div>
+
+                    <div class="layui-form-item">
+                        <label class="layui-form-label">状态</label>
+                        <div class="layui-input-block">
+                            <input type="radio" name="status" value="1" {if([$key->status]==1)}checked="checked"{/if} title="启用">
+                            <input type="radio" name="status" value="0" {if([$key->status]==0)}checked="checked"{/if} title="停用">
+                        </div>
+                    </div>
+
+                    <div class="layui-form-item">
+                        <label class="layui-form-label">过期时间</label>
+                        <div class="layui-input-block">
+                            <input type="text" name="expire_time" value="{$key->expire_time}" placeholder="留空为长期有效" class="layui-input">
+                        </div>
+                    </div>
+
+                    <div class="layui-form-item">
+                        <label class="layui-form-label">备注</label>
+                        <div class="layui-input-block">
+                            <textarea name="remark" class="layui-textarea">{$key->remark}</textarea>
+                        </div>
+                    </div>
+
+                    <div class="layui-form-item">
+                        <div class="layui-input-block">
+                            <button class="layui-btn" lay-submit>立即提交</button>
+                            <button type="reset" class="layui-btn layui-btn-primary">重置</button>
+                            {fun=get_btn_back()}
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    {/if}
+
+    {if([$logpage])}
+    <div class="layui-tab layui-tab-brief" lay-filter="tab">
+        <ul class="layui-tab-title">
+            <li class="layui-this">调用日志</li>
+        </ul>
+        <div class="layui-tab-content">
+            <div class="layui-tab-item layui-show">
+                <form action="{url./admin/ApiKey/log}" method="get" class="layui-form">
+                    <div class="layui-form-item nospace">
+                        <div class="layui-input-inline">
+                            {$pathinfo}
+                            <select name="keyid">
+                                <option value="0">全部密钥</option>
+                                {foreach $keys(key,value)}
+                                <option value="[value->id]" {if([$keyid]==$value->id)}selected{/if}>[value->name]</option>
+                                {/foreach}
+                            </select>
+                        </div>
+                        <div class="layui-input-inline">
+                            <button class="layui-btn" lay-submit>筛选</button>
+                        </div>
+                    </div>
+                </form>
+
+                <table class="layui-table">
+                    <thead>
+                    <tr>
+                        <th>序号</th>
+                        <th>密钥名称</th>
+                        <th>URI</th>
+                        <th>方法</th>
+                        <th>IP</th>
+                        <th>结果</th>
+                        <th>耗时(ms)</th>
+                        <th>时间</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {foreach $logs(key,value,num)}
+                    <tr>
+                        <td>[num]</td>
+                        <td>[value->key_name]</td>
+                        <td>[value->uri]</td>
+                        <td>[value->method]</td>
+                        <td>[value->user_ip]</td>
+                        <td>[value->result]</td>
+                        <td>[value->cost]</td>
+                        <td>[value->create_time]</td>
+                    </tr>
+                    {/foreach}
+                    </tbody>
+                </table>
+                {fun=get_btn_back()}
+            </div>
+        </div>
+    </div>
+    {/if}
+</div>
+
+{include file='common/foot.html'}
