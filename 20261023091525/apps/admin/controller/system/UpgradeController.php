@@ -269,7 +269,7 @@ class UpgradeController extends Controller
         $fullDbPath = ROOT_PATH . $dbPath;
 
         if (!file_exists($fullDbPath)) {
-            throw new Exception('数据库文件不存在：' . $fullDbPath);
+            throw new \Exception('数据库文件不存在：' . $fullDbPath);
         }
 
         // 4. 备份数据库
@@ -277,7 +277,7 @@ class UpgradeController extends Controller
         $backupPath = dirname($fullDbPath) . '/' . $backupName;
 
         if (!copy($fullDbPath, $backupPath)) {
-            throw new Exception('数据库备份失败，无法继续执行迁移。');
+            throw new \Exception('数据库备份失败，无法继续执行迁移。');
         }
 
         // 5. 执行 SQL
@@ -305,7 +305,7 @@ class UpgradeController extends Controller
             // 此时数据库可能处于中间状态。
             // 简单回滚：用备份覆盖回去
             copy($backupPath, $fullDbPath);
-            throw new Exception('SQL迁移失败，已回滚数据库。错误信息：' . $e->getMessage());
+            throw new \Exception('SQL迁移失败，已回滚数据库。错误信息：' . $e->getMessage());
         }
     }
 
@@ -608,7 +608,7 @@ class UpgradeController extends Controller
         // 创建临时目录
         $temp_dir = RUN_PATH . '/temp_patch_' . $version;
         if (!check_dir($temp_dir, true)) {
-            throw new Exception('无法创建临时目录');
+            throw new \Exception('无法创建临时目录');
         }
 
         try {
@@ -651,17 +651,17 @@ class UpgradeController extends Controller
             // 创建目录
             $dir = dirname($local_file);
             if (!check_dir($dir, true)) {
-                throw new Exception('无法创建目录：' . $dir);
+                throw new \Exception('无法创建目录：' . $dir);
             }
 
             // 下载文件
             $content = @file_get_contents($remote_file);
             if ($content === false) {
-                throw new Exception('下载文件失败：' . $file);
+                throw new \Exception('下载文件失败：' . $file);
             }
 
             if (!file_put_contents($local_file, $content)) {
-                throw new Exception('保存文件失败：' . $file);
+                throw new \Exception('保存文件失败：' . $file);
             }
         }
     }
@@ -930,23 +930,23 @@ class UpgradeController extends Controller
             // 创建目标目录
             $target_dir = dirname($target_file);
             if (!check_dir($target_dir, true)) {
-                throw new Exception('无法创建目标目录：' . $target_dir);
+                throw new \Exception('无法创建目标目录：' . $target_dir);
             }
 
             // 备份现有文件
             if (file_exists($target_file)) {
                 $backup_file_dir = dirname($backup_file);
                 if (!check_dir($backup_file_dir, true)) {
-                    throw new Exception('无法创建备份目录：' . $backup_file_dir);
+                    throw new \Exception('无法创建备份目录：' . $backup_file_dir);
                 }
                 if (!copy($target_file, $backup_file)) {
-                    throw new Exception('备份文件失败：' . $file);
+                    throw new \Exception('备份文件失败：' . $file);
                 }
             }
 
             // 复制新文件
             if (!copy($source_file, $target_file)) {
-                throw new Exception('复制文件失败：' . $file);
+                throw new \Exception('复制文件失败：' . $file);
             }
         }
     }
