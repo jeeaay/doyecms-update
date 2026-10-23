@@ -3,8 +3,9 @@ BEGIN TRANSACTION;
 
 -- =============================================================================
 -- 旧项目菜单补登迁移
--- 覆盖三个菜单：
+-- 覆盖四个菜单：
 --   M103 系统菜单    /admin/Menu/index          （老项目可能缺失或被禁用）
+--   M133 专题管理    /admin/SpecPage/index      （migrate_spec_page.sql 已建表，此处兜底菜单）
 --   M134 IP黑名单    /admin/IpBlacklist/index   （migrate_ip_blacklist.sql 已建表，此处兜底菜单）
 --   M200 API管理     /admin/ApiKey/index        （migrate_api_key.sql 已建表，此处兜底菜单）
 -- 幂等保证：
@@ -47,7 +48,52 @@ FROM (
 WHERE NOT EXISTS (SELECT 1 FROM ay_role_level r WHERE r.rcode = t.rcode AND r.level = t.level);
 
 -- -----------------------------------------------------------------------------
--- 2. M134 IP黑名单（父菜单 M110 基础内容）
+-- 2. M133 专题管理（父菜单 M110 基础内容）
+--    动作全集 = 基础 6 个（migrate_spec_page.sql）+ 语言 3 个（migrate_spec_language.sql）
+-- -----------------------------------------------------------------------------
+INSERT OR IGNORE INTO ay_menu (mcode, pcode, name, url, sorting, status, shortcut, ico, create_user, update_user, create_time, update_time)
+VALUES ('M133', 'M110', '专题管理', '/admin/SpecPage/index', 403, '1', '0', 'fa-file-code-o', 'admin', 'admin', datetime('now'), datetime('now'));
+
+UPDATE ay_menu
+SET status = '1',
+    pcode = 'M110',
+    url = '/admin/SpecPage/index',
+    ico = 'fa-file-code-o',
+    update_time = datetime('now')
+WHERE mcode = 'M133';
+
+INSERT INTO ay_menu_action (mcode, action)
+SELECT t.mcode, t.action
+FROM (
+  SELECT 'M133' AS mcode, 'index' AS action
+  UNION ALL SELECT 'M133', 'add'
+  UNION ALL SELECT 'M133', 'mod'
+  UNION ALL SELECT 'M133', 'del'
+  UNION ALL SELECT 'M133', 'generate'
+  UNION ALL SELECT 'M133', 'translate'
+  UNION ALL SELECT 'M133', 'getLanguageList'
+  UNION ALL SELECT 'M133', 'addLanguage'
+  UNION ALL SELECT 'M133', 'delLanguage'
+) t
+WHERE NOT EXISTS (SELECT 1 FROM ay_menu_action a WHERE a.mcode = t.mcode AND a.action = t.action);
+
+INSERT INTO ay_role_level (rcode, level)
+SELECT t.rcode, t.level
+FROM (
+  SELECT 'R101' AS rcode, '/admin/SpecPage/index' AS level
+  UNION ALL SELECT 'R101', '/admin/SpecPage/add'
+  UNION ALL SELECT 'R101', '/admin/SpecPage/mod'
+  UNION ALL SELECT 'R101', '/admin/SpecPage/del'
+  UNION ALL SELECT 'R101', '/admin/SpecPage/generate'
+  UNION ALL SELECT 'R101', '/admin/SpecPage/translate'
+  UNION ALL SELECT 'R101', '/admin/SpecPage/getLanguageList'
+  UNION ALL SELECT 'R101', '/admin/SpecPage/addLanguage'
+  UNION ALL SELECT 'R101', '/admin/SpecPage/delLanguage'
+) t
+WHERE NOT EXISTS (SELECT 1 FROM ay_role_level r WHERE r.rcode = t.rcode AND r.level = t.level);
+
+-- -----------------------------------------------------------------------------
+-- 3. M134 IP黑名单（父菜单 M110 基础内容）
 -- -----------------------------------------------------------------------------
 INSERT OR IGNORE INTO ay_menu (mcode, pcode, name, url, sorting, status, shortcut, ico, create_user, update_user, create_time, update_time)
 VALUES ('M134', 'M110', 'IP黑名单', '/admin/IpBlacklist/index', 404, '1', '0', 'fa-ban', 'admin', 'admin', datetime('now'), datetime('now'));
@@ -89,7 +135,7 @@ FROM (
 WHERE NOT EXISTS (SELECT 1 FROM ay_role_level r WHERE r.rcode = t.rcode AND r.level = t.level);
 
 -- -----------------------------------------------------------------------------
--- 3. M200 API管理（父菜单 M110 基础内容）
+-- 4. M200 API管理（父菜单 M110 基础内容）
 -- -----------------------------------------------------------------------------
 INSERT OR IGNORE INTO ay_menu (mcode, pcode, name, url, sorting, status, shortcut, ico, create_user, update_user, create_time, update_time)
 VALUES ('M200', 'M110', 'API管理', '/admin/ApiKey/index', 410, '1', '0', 'fa-key', 'admin', 'admin', datetime('now'), datetime('now'));
