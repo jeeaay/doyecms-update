@@ -281,29 +281,27 @@ class UpgradeController extends Controller
         }
 
         // 5. 执行 SQL
-        // 使用 PDO 连接数据库执行
+        // 使用 SQLite3 连接（框架默认驱动，无需 pdo_sqlite 扩展）
         try {
-            $dsn = 'sqlite:' . $fullDbPath;
-            $pdo = new \PDO($dsn);
-            $pdo->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
+            $sqlite = new \SQLite3($fullDbPath);
+            $sqlite->busyTimeout(15 * 1000);
 
             foreach ($sqlFiles as $sqlFile) {
                 $sqlFilePath = ROOT_PATH . '/' . $sqlFile;
                 if (file_exists($sqlFilePath)) {
                     $sqlContent = file_get_contents($sqlFilePath);
                     if ($sqlContent) {
-                        // 支持多条 SQL 语句执行
-                        // SQLite 可能不支持一次执行多条，或者 PDO exec 支持。
-                        // 通常建议按 ; 分割，但需注意字符串内的 ;
-                        // 这里简化处理，尝试直接 exec，如果包含事务需小心
-                        $pdo->exec($sqlContent);
+                        $result = $sqlite->exec($sqlContent);
+                        if ($result === false) {
+                            $err = $sqlite->lastErrorMsg();
+                            throw new \Exception('SQL 文件 ' . basename($sqlFile) . ' 执行失败：' . $err);
+                        }
                     }
                 }
             }
-        } catch (\PDOException $e) {
-            // 恢复备份?
-            // 此时数据库可能处于中间状态。
-            // 简单回滚：用备份覆盖回去
+            $sqlite->close();
+        } catch (\Exception $e) {
+            // 恢复备份：用备份覆盖回去
             copy($backupPath, $fullDbPath);
             throw new \Exception('SQL迁移失败，已回滚数据库。错误信息：' . $e->getMessage());
         }
