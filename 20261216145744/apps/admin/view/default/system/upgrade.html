@@ -75,14 +75,34 @@
 
     .patch-version { font-weight: 600; }
     .patch-title { color: #888; font-size: 12px; margin-top: 2px; }
+    .patch-content-wrap {
+        max-width: 460px;
+        line-height: 1.6;
+    }
+    .patch-content-body {
+        color: #555;
+        overflow: hidden;
+        transition: max-height 0.2s ease;
+    }
+    .patch-content-body.is-collapsed {
+        max-height: 1.6em;
+    }
     .patch-content-list {
         margin: 0;
         padding-left: 18px;
-        max-width: 460px;
         line-height: 1.6;
         color: #555;
     }
     .patch-content-list li { margin-bottom: 2px; }
+    .patch-content-toggle {
+        display: none;
+        margin-top: 2px;
+        color: #1E9FFF;
+        font-size: 12px;
+        cursor: pointer;
+        user-select: none;
+    }
+    .patch-content-wrap.is-collapsible { cursor: pointer; }
 
     /* 迁移合并样式 */
     .migration-status-success { color: #5FB878; }
@@ -163,7 +183,16 @@
                             {if($value->title)}<div class="patch-title">[value->title]</div>{/if}
                         </td>
                         <td>[value->update_time]</td>
-                        <td><div style="white-space:pre-line;line-height:1.6;color:#555;">{if($value->content_text)}[value->content_text]{else}-{/if}</div></td>
+                        <td>
+                            {if($value->content_text)}
+                            <div class="patch-content-wrap">
+                                <div class="patch-content-body is-collapsed" style="white-space:pre-line;">[value->content_text]</div>
+                                <span class="patch-content-toggle">展开</span>
+                            </div>
+                            {else}
+                            <span style="color:#999;">-</span>
+                            {/if}
+                        </td>
                         <td>
                             {if($value->status == 'installed')}
                             <span class="status-applied">已安装</span>
@@ -324,8 +353,46 @@
                 }).join('') + '</ul>';
             }
 
+            function renderPatchContentCell(content) {
+                var bodyHtml = renderPatchContent(content);
+                if (bodyHtml.indexOf('patch-content-list') === -1) {
+                    return bodyHtml;
+                }
+                return '<div class="patch-content-wrap">' +
+                    '<div class="patch-content-body is-collapsed">' + bodyHtml + '</div>' +
+                    '<span class="patch-content-toggle">展开</span>' +
+                    '</div>';
+            }
+
+            function initPatchContentToggles() {
+                document.querySelectorAll('.patch-content-wrap').forEach(function (wrap) {
+                    var body = wrap.querySelector('.patch-content-body');
+                    var toggle = wrap.querySelector('.patch-content-toggle');
+                    if (!body || !toggle) {
+                        return;
+                    }
+                    // 默认收起为一行；仅当内容超出一行时显示展开/收起切换
+                    if (body.scrollHeight > body.clientHeight + 2) {
+                        wrap.classList.add('is-collapsible');
+                        toggle.style.display = 'block';
+                    } else {
+                        body.classList.remove('is-collapsed');
+                        toggle.style.display = 'none';
+                    }
+                    var toggleExpand = function () {
+                        if (toggle.style.display === 'none') {
+                            return;
+                        }
+                        var collapsed = body.classList.toggle('is-collapsed');
+                        toggle.textContent = collapsed ? '展开' : '收起';
+                    };
+                    wrap.addEventListener('click', toggleExpand);
+                });
+            }
+
             // 页面加载后自动检查更新
             $(document).ready(function(){
+                initPatchContentToggles();
                 checkUpdateFromServer();
             });
 
@@ -455,7 +522,7 @@
                         html += '<tr>' +
                                '<td>' + versionHtml + '</td>' +
                                '<td>' + escapeHtml(patch.update_time || '-') + '</td>' +
-                               '<td>' + renderPatchContent(patch.content || patch.content_text) + '</td>' +
+                               '<td>' + renderPatchContentCell(patch.content || patch.content_text) + '</td>' +
                                '<td>' + statusHtml + '</td>' +
                                '<td>' + actionHtml + '</td>' +
                                '</tr>';
@@ -464,6 +531,7 @@
                     html = '<tr><td colspan="5" style="text-align: center; color: #999;">暂无新补丁</td></tr>';
                 }
                 $('#patchList').html(html);
+                initPatchContentToggles();
             }
 
             // 检查安装顺序
