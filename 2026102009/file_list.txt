@@ -1,8 +1,0 @@
-apps/admin/controller/system/UpgradeController.php
-apps/admin/view/default/content/exmessage.html
-apps/admin/view/default/member/comment.html
-apps/admin/view/default/member/member.html
-apps/admin/view/default/system/home.html
-apps/admin/view/default/system/syslog.html
-apps/admin/view/default/system/user.html
-apps/home/controller/ParserController.php

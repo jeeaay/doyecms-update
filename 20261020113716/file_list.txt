@@ -1,4 +1,0 @@
-apps/admin/view/default/system/config.html
-core/basic/Controller.php
-core/basic/Kernel.php
-core/init.php
