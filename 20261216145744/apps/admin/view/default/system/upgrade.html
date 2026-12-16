@@ -76,10 +76,15 @@
     .patch-version { font-weight: 600; }
     .patch-title { color: #888; font-size: 12px; margin-top: 2px; }
     .patch-content-wrap {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
         max-width: 460px;
         line-height: 1.6;
     }
     .patch-content-body {
+        flex: 1 1 auto;
+        min-width: 0;
         color: #555;
         overflow: hidden;
         transition: max-height 0.2s ease;
@@ -96,9 +101,12 @@
     .patch-content-list li { margin-bottom: 2px; }
     .patch-content-toggle {
         display: none;
-        margin-top: 2px;
+        flex: 0 0 auto;
+        margin-top: 0;
         color: #1E9FFF;
         font-size: 12px;
+        line-height: 1.6;
+        white-space: nowrap;
         cursor: pointer;
         user-select: none;
     }
