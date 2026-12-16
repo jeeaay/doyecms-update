@@ -661,10 +661,20 @@ class UpgradeController extends Controller
             return false;
         }
 
-        // 优先使用 Gitee，失败时切换 GitHub
         $repos = array($this->gitee_repo, $this->github_repo);
+
+        // 优先在所有仓库中寻找新版 JSON 索引，避免某个仓库旧缓存/404 时回退到旧版清单而漏掉 4.0+ 更新
         foreach ($repos as $repo_url) {
-            $catalog = $this->fetchRemoteCatalog($repo_url);
+            $catalog = $this->fetchRemoteJsonCatalog($repo_url);
+            if ($catalog !== false) {
+                $this->current_repo = $repo_url;
+                return $catalog;
+            }
+        }
+
+        // 全部仓库均无新版索引时再兼容旧版 update_list.txt
+        foreach ($repos as $repo_url) {
+            $catalog = $this->fetchRemoteLegacyCatalog($repo_url);
             if ($catalog !== false) {
                 $this->current_repo = $repo_url;
                 return $catalog;
@@ -674,35 +684,51 @@ class UpgradeController extends Controller
     }
 
     /**
-     * 从指定仓库获取更新目录
+     * 获取新版 JSON 更新目录
      *
      * @param string $repo_url 仓库地址
      * @return array|false
      */
-    private function fetchRemoteCatalog($repo_url)
+    private function fetchRemoteJsonCatalog($repo_url)
     {
-        if (array_key_exists($repo_url, $this->catalog_cache)) {
-            return $this->catalog_cache[$repo_url];
+        $cache_key = $repo_url . '|json';
+        if (array_key_exists($cache_key, $this->catalog_cache)) {
+            return $this->catalog_cache[$cache_key];
         }
-
-        // 新格式：JSON 元数据索引
-        $json_text = $this->fetchRemoteText($repo_url . '/updates.json');
-        if ($json_text !== false) {
-            $parsed = $this->parseRemoteCatalog($json_text);
-            if ($parsed !== false) {
-                $this->catalog_cache[$repo_url] = $parsed;
-                return $parsed;
-            }
+        $url = $repo_url . '/updates.json';
+        $json_text = $this->fetchRemoteText($url);
+        if ($json_text === false) {
+            // 部分 CDN/raw 地址首次访问可能缓存 404，追加时间戳重试一次
+            $json_text = $this->fetchRemoteText($url . '?t=' . time());
         }
+        if ($json_text === false) {
+            $this->catalog_cache[$cache_key] = false;
+            return false;
+        }
+        $parsed = $this->parseRemoteCatalog($json_text);
+        $this->catalog_cache[$cache_key] = $parsed;
+        return $parsed;
+    }
 
-        // 兼容旧格式：update_list.txt
+    /**
+     * 获取旧版 update_list.txt 更新目录
+     *
+     * @param string $repo_url 仓库地址
+     * @return array|false
+     */
+    private function fetchRemoteLegacyCatalog($repo_url)
+    {
+        $cache_key = $repo_url . '|legacy';
+        if (array_key_exists($cache_key, $this->catalog_cache)) {
+            return $this->catalog_cache[$cache_key];
+        }
         $legacy_text = $this->fetchRemoteText($repo_url . '/update_list.txt');
         if ($legacy_text === false) {
-            $this->catalog_cache[$repo_url] = false;
+            $this->catalog_cache[$cache_key] = false;
             return false;
         }
         $parsed = $this->parseLegacyUpdateList($legacy_text);
-        $this->catalog_cache[$repo_url] = $parsed;
+        $this->catalog_cache[$cache_key] = $parsed;
         return $parsed;
     }
 
