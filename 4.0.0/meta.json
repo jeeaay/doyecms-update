@@ -3,7 +3,7 @@
   "version": "4.0.0",
   "type": "archive",
   "title": "DoyeCMS 4.0.0",
-  "update_time": "2026-12-16 16:19:39",
+  "update_time": "2026-12-16 16:41:40",
   "content": [
     "新增多语种内容管理、静态页面生成、AI 翻译队列与翻译缓存、品牌词管理",
     "重构后台菜单：留言管理与 AI 管理（AI配置/API管理/多语种），移除数据库管理",
@@ -12,10 +12,11 @@
     "统一 .env 与配置文件优先级，业务代码统一通过 Config 读取配置",
     "在线更新支持 update.zip 压缩包、版本号、更新时间与更新内容展示",
     "合并 4.0 版本数据库迁移脚本为「升级4.0版本迁移.sql」",
-    "修复 3.x 旧站 ay_message 缺少 mailstatus 等字段导致 cron 报错的问题"
+    "修复 3.x 旧站 ay_message 缺少 mailstatus 等字段导致 cron 报错的问题",
+    "优化 AI 翻译：兼容模型返回的畸形 JSON（HTML 属性未转义双引号等），SSL 瞬时错误与空响应自动重试/切换备用模型"
   ],
   "package": "4.0.0/update.zip",
-  "size": 1279902,
-  "sha256": "987bed63ba2e67ed7c697a99160f5facb6e9a4aa58583799f4c50b8b51091bb3",
+  "size": 1282656,
+  "sha256": "0ccae5ee54994eaf626558b84d27aefbc1483f10199fd1448c90c64b29c64f58",
   "file_count": 158
 }
