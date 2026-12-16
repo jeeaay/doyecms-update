@@ -1,3 +1,4 @@
 apps/admin/controller/system/UpgradeController.php
 apps/admin/view/default/system/upgrade.html
+core/basic/SchemaUpgrader.php
 core/basic/ZipExtractor.php

@@ -11,6 +11,7 @@ namespace app\admin\controller\system;
 use core\basic\Controller;
 use core\basic\Model;
 use core\basic\ZipExtractor;
+use core\basic\SchemaUpgrader;
 
 class UpgradeController extends Controller
 {
@@ -310,6 +311,12 @@ class UpgradeController extends Controller
                 if (file_exists($sqlFilePath)) {
                     $sqlContent = file_get_contents($sqlFilePath);
                     if ($sqlContent) {
+                        try {
+                            $sqlContent = SchemaUpgrader::applyIdempotentAlters($sqlite, $sqlContent);
+                        } catch (\Exception $schemaError) {
+                            $this->recordMigration($sqlite, basename($sqlFile), 'auto', '0', $schemaError->getMessage(), $version);
+                            throw $schemaError;
+                        }
                         $result = $sqlite->exec($sqlContent);
                         if ($result === false) {
                             $err = $sqlite->lastErrorMsg();
@@ -552,6 +559,7 @@ class UpgradeController extends Controller
 
         $sqlite = $this->openSqliteWithLogTable();
         try {
+            $sqlContent = SchemaUpgrader::applyIdempotentAlters($sqlite, $sqlContent);
             $result = $sqlite->exec($sqlContent);
             if ($result === false) {
                 $err = $sqlite->lastErrorMsg();
