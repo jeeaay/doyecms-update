@@ -1,0 +1,18 @@
+{
+  "id": "4.0.1",
+  "version": "4.0.1",
+  "type": "archive",
+  "title": "DoyeCMS 4.0.1",
+  "update_time": "2026-12-17 08:32:38",
+  "content": [
+    "新增 PHP 多语种静态兜底路由 www/router.php，统一处理路径语言前缀与语言子域名，并兼容动态回退",
+    "多语种静态输出统一由 router.php 处理，移除 init.php 旧快速静态直出与 Kernel::StaticHtml 重复逻辑",
+    "支持语言子域名访问（大小写不敏感），兼容 zh-CN / zh-TW 规范大小写映射，支持通过 DOMAIN_NAME 或 Host 识别语言",
+    "完善 Nginx 配置与部署文档：通用正则静态直出、根路径直出、router.php 兜底以及规范 locale 映射",
+    "修复语言绑定域名比较大小写敏感问题，支持 index.php?s= 与 router.php?s= 入口路径解析语言前缀"
+  ],
+  "package": "4.0.1/update.zip",
+  "size": 31768,
+  "sha256": "a2c74d185be4802abef7ebb3de546aadd1dc41ea28f8ec653bcd32ca666379a9",
+  "file_count": 10
+}
