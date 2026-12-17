@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "generated_at": "2026-12-17 14:48:58",
+  "generated_at": "2026-12-17 15:11:44",
   "packages": [
     {
       "id": "20261216145744",
@@ -119,6 +119,23 @@
       "size": 61865,
       "sha256": "58fdb5acfa4da1665d49d763778be3f807054378770a2ae41cf58c1dff141cf6",
       "file_count": 20
+    },
+    {
+      "id": "4.0.5",
+      "version": "4.0.5",
+      "type": "archive",
+      "title": "DoyeCMS 4.0.5",
+      "update_time": "2026-12-17 15:11:44",
+      "content": [
+        "管理后台保存/修改/删除等 success 操作改为直接 302 跳转到列表页或返回页，不再先进入成功提示页",
+        "后台跳转后通过 Layui 自带 layer.msg 显示一次性消息通知，由 Session 传递并在显示后清除，刷新不重复提示",
+        "无 Layui 时回退 adminAlert；AJAX/JSON 请求和前台 success() 行为保持不变",
+        "版本号更新至 4.0.5"
+      ],
+      "package": "4.0.5/update.zip",
+      "size": 12541,
+      "sha256": "c60dd9ef72ad92afddf0cfe6e701bf8276f506075b9139afa51f0dd3a9c45c69",
+      "file_count": 5
     }
   ]
 }
