@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "generated_at": "2026-12-17 08:32:38",
+  "generated_at": "2026-12-17 11:27:35",
   "packages": [
     {
       "id": "20261216145744",
@@ -57,6 +57,26 @@
       "size": 31768,
       "sha256": "a2c74d185be4802abef7ebb3de546aadd1dc41ea28f8ec653bcd32ca666379a9",
       "file_count": 10
+    },
+    {
+      "id": "4.0.2",
+      "version": "4.0.2",
+      "type": "archive",
+      "title": "DoyeCMS 4.0.2",
+      "update_time": "2026-12-17 11:27:35",
+      "content": [
+        "多语种页面新增“多域名功能”开关，默认关闭；支持 www.DOMAIN_NAME 与语言代码.DOMAIN_NAME",
+        "canonical / hreflang / sitemap 使用 DOMAIN_NAME；未开启多域名时 {pboot:translate} 输出相对路径，开启后输出完整域名",
+        "修复 /Static/index 全站生成仅处理默认语种的问题，按全部启用语种批量生成静态页面",
+        "修复移动端子域名静态路由：按实际 Host 识别 m.* 与 m.ru.example.com，未开启移动端时 m.* 返回 404",
+        "移除后台顶部语言切换控件，保留多语种页面标签用法说明",
+        "升级默认错误、成功、404 页面为英文响应式样式，增加返回首页/返回上一页图标",
+        "更新多语种 Nginx 静态直出与 router.php 兜底配置文档"
+      ],
+      "package": "4.0.2/update.zip",
+      "size": 88964,
+      "sha256": "8797153a5ce25eb2ea2ecebefe555311995441073ded1f3b34b3c931d50dcfa1",
+      "file_count": 21
     }
   ]
 }
