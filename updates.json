@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "generated_at": "2026-12-17 13:32:21",
+  "generated_at": "2026-12-17 14:48:58",
   "packages": [
     {
       "id": "20261216145744",
@@ -99,6 +99,26 @@
       "size": 86359,
       "sha256": "b4a003460da5808264f82bfa046c27552fc7cc0bdef20c89cfff0ddc9852aba3",
       "file_count": 31
+    },
+    {
+      "id": "4.0.4",
+      "version": "4.0.4",
+      "type": "archive",
+      "title": "DoyeCMS 4.0.4",
+      "update_time": "2026-12-17 14:48:58",
+      "content": [
+        "留言接收人页面新增留言通知总开关，关闭后 cron.php 暂停发送通知并将待通知留言保留，重新开启后继续发送",
+        "移除全局配置中旧的留言发送邮件、表单发送邮件、评论发送邮件、信息接收邮箱设置及相关发送逻辑",
+        "新增独立留言成功页 core/template/message_success.html，不依赖前台模板或框架，按浏览器语言显示提示与标题，5 秒后自动返回",
+        "留言普通表单提交成功后跳转独立成功页，AJAX/API 返回 tourl，不再使用 alert 弹窗，支持跨站 http/https 返回地址",
+        "恢复后端转发留言密码 key：携带正确 key 时跳过 IP 频率限制并信任 up_ip 作为客户 IP，仍执行内容过滤规则",
+        "新增留言通知开关数据库迁移脚本并更新数据库结构.sql，更新留言提交接口文档",
+        "版本号更新至 4.0.4"
+      ],
+      "package": "4.0.4/update.zip",
+      "size": 61865,
+      "sha256": "58fdb5acfa4da1665d49d763778be3f807054378770a2ae41cf58c1dff141cf6",
+      "file_count": 20
     }
   ]
 }
