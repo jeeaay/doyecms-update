@@ -1,0 +1,24 @@
+{
+  "id": "4.0.8",
+  "version": "4.0.8",
+  "type": "archive",
+  "title": "DoyeCMS 4.0.8",
+  "update_time": "2026-12-18 10:44:14",
+  "content": [
+    "后台首页对 CDN 回源认证密钥做首尾保留脱敏显示，不再输出完整密钥",
+    "可信代理开启但 TRUSTED_PROXY_AUTH_SECRET 为空时按未开启处理，避免伪造可信 IP 头",
+    "移除后台登录验证码模块，改为 IP 与用户名联动的滑动窗口防爆破：首次失败锁定 5 秒并逐次翻倍最长 1 天，15 分钟 20 次或 1 小时 50 次失败全站禁止登录 1 天，白名单地址和已登录用户不受影响",
+    "登录防爆破优先使用 Redis Lua 原子实现，无 Redis 时使用 file lock 文件存储回退，替代原登录锁定文件并发读写逻辑",
+    "白名单 IP 命中探针时仍记录安全日志并返回 403 拦截，仅豁免自动加入黑名单",
+    "自动清理 ay_ip_blacklist 重复 IP 并建立唯一索引；自动加黑改为数据库原子 Upsert 并保留手动黑名单，高风险计数优先 Redis 原子递增、无 Redis 时使用数据库计数器表",
+    "模板注入拦截从 core/init.php 移入 IpBlacklist 内置高风险规则，统一计入探针次数并支持自动加黑",
+    "放宽 articles/cart/locale 等高风险规则误伤与常见 curl/python UA 误封，移除 .well-known 拦截，并兼容 IPv6 地址及 CIDR 白名单",
+    "后台安全设置新增误拦排查标签页，支持路径规则检测与最近安全日志查看",
+    "cron.php 新增每日安全维护任务：轮转 security.log、清理过期黑名单/白名单/风险计数/旧登录锁定记录，支持 php cron.php security --force 手动执行",
+    "版本号更新至 4.0.8"
+  ],
+  "package": "4.0.8/update.zip",
+  "size": 73682,
+  "sha256": "d5bce4f30e6d4ec7dfa02ef287605bfd6fb851e158471ed1425553f95aa4ab9e",
+  "file_count": 20
+}
