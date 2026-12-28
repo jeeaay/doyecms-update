@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "generated_at": "2026-12-28 11:35:49",
+  "generated_at": "2026-12-28 13:29:44",
   "packages": [
     {
       "id": "20261216145744",
@@ -229,6 +229,23 @@
       "size": 7048,
       "sha256": "a606a4738b23cd1b8a80c4b105127ba2661d91cc0fd96272f00ccb91651abf01",
       "file_count": 3
+    },
+    {
+      "id": "4.0.11",
+      "version": "4.0.11",
+      "type": "archive",
+      "title": "DoyeCMS 4.0.11",
+      "update_time": "2026-12-28 13:29:44",
+      "content": [
+        "后台 API 管理“新增密钥”表单改为 AJAX 提交，不再整页刷新",
+        "创建结果通过 Layui 弹窗提示：成功时展示 accessKey 与 secret 并支持复制，失败时显示错误原因",
+        "关闭成功弹窗后自动跳转到密钥列表、定位列表标签页并刷新列表",
+        "版本号更新至 4.0.11"
+      ],
+      "package": "4.0.11/update.zip",
+      "size": 10377,
+      "sha256": "739ec33e4f0f3f86828dc0e9c9f1451881e218cdad936701ce6eb6e145a5be7a",
+      "file_count": 4
     }
   ]
 }
