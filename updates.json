@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "generated_at": "2026-12-18 10:44:14",
+  "generated_at": "2026-12-28 11:19:47",
   "packages": [
     {
       "id": "20261216145744",
@@ -198,6 +198,21 @@
       "size": 73682,
       "sha256": "d5bce4f30e6d4ec7dfa02ef287605bfd6fb851e158471ed1425553f95aa4ab9e",
       "file_count": 20
+    },
+    {
+      "id": "4.0.9",
+      "version": "4.0.9",
+      "type": "archive",
+      "title": "DoyeCMS 4.0.9",
+      "update_time": "2026-12-28 11:19:47",
+      "content": [
+        "修复内置高风险路径规则将后台 API 管理路由（/admin/ApiKey/index 等）误判为敏感关键词导致返回 Access denied 的问题",
+        "版本号更新至 4.0.9"
+      ],
+      "package": "4.0.9/update.zip",
+      "size": 16911,
+      "sha256": "f954b60f60be6b371d0f2b9d212667ca73b811c1c5d726627e1037cf301657fc",
+      "file_count": 3
     }
   ]
 }
