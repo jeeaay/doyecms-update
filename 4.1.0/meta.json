@@ -3,7 +3,7 @@
   "version": "4.1.0",
   "type": "archive",
   "title": "DoyeCMS 4.1.0",
-  "update_time": "2026-12-29 09:03:36",
+  "update_time": "2026-12-29 09:28:26",
   "content": [
     "移除 PbootCMS 兼容：模板标签统一为 {doye:...} / {/doye:...}，清理会话 Cookie、授权校验与模板残留",
     "数据库表前缀支持 .env 的 DB_PREFIX 配置（默认 dy_）；老站点保留 ay_ 表结构时需在 .env 增加 DB_PREFIX=ay_",
@@ -13,10 +13,11 @@
     "Model 查询层新增原生参数绑定，迁移后台、API 与前台高风险 SQL 查询",
     "重写遗留源码并清理 Hnaoyun/XingMeng 等旧版权作者声明，优化配置缓存、模板解析、栏目/角色/扩展字段批量查询与升级补丁处理",
     "后台升级 jQuery 至 3.8.0，使用原生取色器与 SortableJS 替换旧 jscolor/dragsort 插件，移除未使用的 qrcode/ExcelReader 与授权验证码依赖",
-    "版本号更新至 4.1.0"
+    "版本号更新至 4.1.0",
+    "补充更新器依赖文件 SchemaUpgrader.php 与 ZipExtractor.php，修复缺少文件的旧站升级收尾失败"
   ],
   "package": "4.1.0/update.zip",
-  "size": 586000,
-  "sha256": "7eb1cb7344d9ac73a7aa0e6ebeb428815251e5b1c50b6279d340af7e6c892598",
-  "file_count": 200
+  "size": 589889,
+  "sha256": "ad484aeecdc776d6f232fe950e5ec5be8dbbbc735c645212ebc6dde7a46b22c9",
+  "file_count": 202
 }
