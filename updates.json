@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "generated_at": "2026-12-29 16:33:58",
+  "generated_at": "2026-12-29 18:29:15",
   "packages": [
     {
       "id": "20261216145744",
@@ -327,6 +327,25 @@
       "size": 120016,
       "sha256": "1c9bb315a219d5f57b19b999c4d03a89968ec7b040655db22360c1ecd20f2117",
       "file_count": 26
+    },
+    {
+      "id": "4.2.0",
+      "version": "4.2.0",
+      "type": "archive",
+      "title": "DoyeCMS 4.2.0",
+      "update_time": "2026-12-29 18:29:15",
+      "content": [
+        "新增 deploy 部署包与浏览器在线安装向导，支持环境检测、SQLite/MySQL 数据库配置与连接测试、文件/Redis/Memcache 缓存配置与高级 .env 设置",
+        "安装向导自动写入 .env 与 config/database.php、随机重命名后台入口、执行初始化 SQL、创建管理员 doye 与随机 16 位密码、替换 www/index.php 首页入口并清理安装文件",
+        "新增独立 CLI：php doye run 启动本地测试环境（站点根目录为 www，不依赖 ThinkPHP 等第三方框架）",
+        "更新默认模板快速开始、关于页后台入口提示与静态资源版本号，移除 admin.php 硬编码链接",
+        "同步更新 README、使用文档与默认模板内置文档，补充部署包、在线安装向导、本地 CLI 与随机初始密码说明",
+        "更新包不再下发 deploy 分发模板与 AGENTS.md；版本号更新至 4.2.0"
+      ],
+      "package": "4.2.0/update.zip",
+      "size": 49271,
+      "sha256": "6d0cf3ea87234a515ebeb37cc8ac85f5a3cf0682318c6903d618638d85555e6c",
+      "file_count": 13
     }
   ]
 }
