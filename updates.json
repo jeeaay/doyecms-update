@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "generated_at": "2026-12-29 09:28:26",
+  "generated_at": "2026-12-29 12:35:39",
   "packages": [
     {
       "id": "20261216145744",
@@ -286,6 +286,28 @@
       "size": 589889,
       "sha256": "ad484aeecdc776d6f232fe950e5ec5be8dbbbc735c645212ebc6dde7a46b22c9",
       "file_count": 202
+    },
+    {
+      "id": "4.1.1",
+      "version": "4.1.1",
+      "type": "archive",
+      "title": "DoyeCMS 4.1.1",
+      "update_time": "2026-12-29 12:35:17",
+      "content": [
+        "专题模板翻译接入现有模板翻译体系，使用 translate_spec 队列、AI 客户端、品牌词库与翻译缓存",
+        "专题目录统一为 www/spec/<专题目录>，支持扫描 www/spec 添加专题、设置目标语言、按语言翻译/重新翻译、生成单个/全部专题静态页",
+        "专题翻译模板保存为 template/<locale>.html，静态页生成到专题目录下的同名文件；专题静态生成不依赖静态生成开关，全站生成包含专题",
+        "专题目标语言统一来自多语种管理中已添加的语言（不区分启用状态），并在设置语言界面增加多语种管理提示链接",
+        "多语种管理常用语种快速添加补充 de、az、it、nl、pl、tr、th、id、uk、he、hi，并补充 az/fil 英文语言名",
+        "Nginx 伪静态参考配置增加规则：禁止访问 /spec/common/ 与 /spec/*/template/ 下的 html 模板，允许 common 下 js/css/图片等静态资源直接访问",
+        "新增 data/migrate_20261229_spec_template_i18n.sql 补齐专题后台接口权限，可通过 php data/run_migrations.php 执行",
+        "修复专题设置语言弹窗脚本被模板解析的问题",
+        "版本号更新至 4.1.1"
+      ],
+      "package": "4.1.1/update.zip",
+      "size": 52127,
+      "sha256": "04c4b1db69d6fdd2ebcf697887e45c758e18d43bd6e21c2b0b1a355d29161779",
+      "file_count": 15
     }
   ]
 }
