@@ -13,5 +13,8 @@
     "同步更新 README、使用文档与默认模板内置文档，补充部署包、在线安装向导、本地 CLI 与随机初始密码说明",
     "更新包不下发 deploy 分发模板、AGENTS.md、.trellis 与 script 脚本；版本号更新至 4.2.0，升级后请执行 php data/run_migrations.php 应用数据库迁移"
   ],
-  "package": "4.2.0/update.zip"
+  "package": "4.2.0/update.zip",
+  "size": 189751,
+  "sha256": "531f5a6c3998d8208395f944a301669c60fb88643623be6b89d4a445c9cf8ef6",
+  "file_count": 72
 }
