@@ -3,17 +3,15 @@
   "version": "4.2.0",
   "type": "archive",
   "title": "DoyeCMS 4.2.0",
-  "update_time": "2026-12-29 18:29:15",
+  "update_time": "2026-12-29 18:31:48",
   "content": [
+    "整合 4.1.2 之后未发布的远程同步模块：多远程文件同步、同步管理后台与 API、同步策略校验及迁移脚本 data/migrate_20261229_remote_sync.sql",
+    "补齐 4.1.2 遗漏的默认模板与默认静态资源（template/default、www/static/default），合并默认模板快速开始、后台入口提示与 4.2.0 版本更新",
     "新增 deploy 部署包与浏览器在线安装向导，支持环境检测、SQLite/MySQL 数据库配置与连接测试、文件/Redis/Memcache 缓存配置与高级 .env 设置",
     "安装向导自动写入 .env 与 config/database.php、随机重命名后台入口、执行初始化 SQL、创建管理员 doye 与随机 16 位密码、替换 www/index.php 首页入口并清理安装文件",
     "新增独立 CLI：php doye run 启动本地测试环境（站点根目录为 www，不依赖 ThinkPHP 等第三方框架）",
-    "更新默认模板快速开始、关于页后台入口提示与静态资源版本号，移除 admin.php 硬编码链接",
     "同步更新 README、使用文档与默认模板内置文档，补充部署包、在线安装向导、本地 CLI 与随机初始密码说明",
-    "更新包不再下发 deploy 分发模板与 AGENTS.md；版本号更新至 4.2.0"
+    "更新包不下发 deploy 分发模板、AGENTS.md、.trellis 与 script 脚本；版本号更新至 4.2.0，升级后请执行 php data/run_migrations.php 应用数据库迁移"
   ],
-  "package": "4.2.0/update.zip",
-  "size": 49271,
-  "sha256": "6d0cf3ea87234a515ebeb37cc8ac85f5a3cf0682318c6903d618638d85555e6c",
-  "file_count": 13
+  "package": "4.2.0/update.zip"
 }
