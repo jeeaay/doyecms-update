@@ -1,0 +1,21 @@
+{
+  "id": "4.2.2",
+  "version": "4.2.2",
+  "type": "archive",
+  "title": "DoyeCMS 4.2.2",
+  "update_time": "2026-12-30 15:16:10",
+  "content": [
+    "统一 CLI 入口与部署包构建重构，清理 ThinkPHP 表述",
+    "新增原生 SEO / Open Graph / Twitter Meta 标签 {doye:seo} 与 JSON-LD 结构化数据标签 {doye:jsonld}（Organization / BreadcrumbList / Article）",
+    "新增响应式图片标签 {doye:picture} 与图片优化队列：复用现有任务队列，支持每小时定时巡检及 POST /api/media/scan、/api/i18n/scan 触发",
+    "新增多语言 URL 标签 {doye:url}、主题资源清单标签 {doye:assets} 与图标标签 {doye:icon}",
+    "新增主题 helpers/*.php 自动加载与 render.after 渲染后置钩子，动态页面与静态生成统一生效",
+    "公司信息新增法定名称、公司 Logo、省份/州、城市、国家/地区字段，并用于 Organization 结构化数据",
+    "全局配置新增「线上环境 HTTPS」选项，与网站主域名拼接生成统一绝对地址",
+    "默认模板使用文档与使用手册同步更新；升级后请执行 php data/run_migrations.php（包含 data/migrate_20261230_company_org_fields.sql）"
+  ],
+  "package": "4.2.2/update.zip",
+  "size": 224628,
+  "sha256": "8ea5c591b113d9591014b20dd5fab649dc0670d3d059ac0aae15be363d56716a",
+  "file_count": 59
+}

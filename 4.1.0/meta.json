@@ -5,13 +5,13 @@
   "title": "DoyeCMS 4.1.0",
   "update_time": "2026-12-29 09:28:26",
   "content": [
-    "移除 PbootCMS 兼容：模板标签统一为 {doye:...} / {/doye:...}，清理会话 Cookie、授权校验与模板残留",
+    "移除旧版兼容：模板标签统一为 {doye:...} / {/doye:...}，清理会话 Cookie、授权校验与模板残留",
     "数据库表前缀支持 .env 的 DB_PREFIX 配置（默认 dy_）；老站点保留 ay_ 表结构时需在 .env 增加 DB_PREFIX=ay_",
-    "新增 data/migrate_20261228_remove_pboot_license_config.sql 清理旧授权配置，可通过 php data/run_migrations.php 执行",
+    "新增数据库迁移脚本清理旧版授权配置，可通过 php data/run_migrations.php 执行",
     "老站点升级请先备份数据库与模板，按 docs/upgrade-template-tags-to-doye.md 替换模板标签、清理 runtime/complile 缓存并重新登录",
     "安全加固：修复后台 CSRF/表单令牌校验、SQL 注入与文件路径校验问题；API 改用 HMAC-SHA256 + nonce 签名并防重放；管理员密码升级为 password_hash；加强传输与上传安全",
     "Model 查询层新增原生参数绑定，迁移后台、API 与前台高风险 SQL 查询",
-    "重写遗留源码并清理 Hnaoyun/XingMeng 等旧版权作者声明，优化配置缓存、模板解析、栏目/角色/扩展字段批量查询与升级补丁处理",
+    "重写遗留源码并清理旧版权作者声明，优化配置缓存、模板解析、栏目/角色/扩展字段批量查询与升级补丁处理",
     "后台升级 jQuery 至 3.8.0，使用原生取色器与 SortableJS 替换旧 jscolor/dragsort 插件，移除未使用的 qrcode/ExcelReader 与授权验证码依赖",
     "版本号更新至 4.1.0",
     "补充更新器依赖文件 SchemaUpgrader.php 与 ZipExtractor.php，修复缺少文件的旧站升级收尾失败"

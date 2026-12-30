@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "generated_at": "2026-12-30 10:06:31",
+  "generated_at": "2026-12-30 15:16:10",
   "packages": [
     {
       "id": "20261216145744",
@@ -271,13 +271,13 @@
       "title": "DoyeCMS 4.1.0",
       "update_time": "2026-12-29 09:28:26",
       "content": [
-        "移除 PbootCMS 兼容：模板标签统一为 {doye:...} / {/doye:...}，清理会话 Cookie、授权校验与模板残留",
+        "移除旧版兼容：模板标签统一为 {doye:...} / {/doye:...}，清理会话 Cookie、授权校验与模板残留",
         "数据库表前缀支持 .env 的 DB_PREFIX 配置（默认 dy_）；老站点保留 ay_ 表结构时需在 .env 增加 DB_PREFIX=ay_",
-        "新增 data/migrate_20261228_remove_pboot_license_config.sql 清理旧授权配置，可通过 php data/run_migrations.php 执行",
+        "新增数据库迁移脚本清理旧版授权配置，可通过 php data/run_migrations.php 执行",
         "老站点升级请先备份数据库与模板，按 docs/upgrade-template-tags-to-doye.md 替换模板标签、清理 runtime/complile 缓存并重新登录",
         "安全加固：修复后台 CSRF/表单令牌校验、SQL 注入与文件路径校验问题；API 改用 HMAC-SHA256 + nonce 签名并防重放；管理员密码升级为 password_hash；加强传输与上传安全",
         "Model 查询层新增原生参数绑定，迁移后台、API 与前台高风险 SQL 查询",
-        "重写遗留源码并清理 Hnaoyun/XingMeng 等旧版权作者声明，优化配置缓存、模板解析、栏目/角色/扩展字段批量查询与升级补丁处理",
+        "重写遗留源码并清理旧版权作者声明，优化配置缓存、模板解析、栏目/角色/扩展字段批量查询与升级补丁处理",
         "后台升级 jQuery 至 3.8.0，使用原生取色器与 SortableJS 替换旧 jscolor/dragsort 插件，移除未使用的 qrcode/ExcelReader 与授权验证码依赖",
         "版本号更新至 4.1.0",
         "补充更新器依赖文件 SchemaUpgrader.php 与 ZipExtractor.php，修复缺少文件的旧站升级收尾失败"
@@ -365,6 +365,27 @@
       "size": 47363,
       "sha256": "97aa388d85c3946376d8fced2d52c4ffe1333e902025482257d29fea7b3b1152",
       "file_count": 11
+    },
+    {
+      "id": "4.2.2",
+      "version": "4.2.2",
+      "type": "archive",
+      "title": "DoyeCMS 4.2.2",
+      "update_time": "2026-12-30 15:16:10",
+      "content": [
+        "统一 CLI 入口与部署包构建重构，清理 ThinkPHP 表述",
+        "新增原生 SEO / Open Graph / Twitter Meta 标签 {doye:seo} 与 JSON-LD 结构化数据标签 {doye:jsonld}（Organization / BreadcrumbList / Article）",
+        "新增响应式图片标签 {doye:picture} 与图片优化队列：复用现有任务队列，支持每小时定时巡检及 POST /api/media/scan、/api/i18n/scan 触发",
+        "新增多语言 URL 标签 {doye:url}、主题资源清单标签 {doye:assets} 与图标标签 {doye:icon}",
+        "新增主题 helpers/*.php 自动加载与 render.after 渲染后置钩子，动态页面与静态生成统一生效",
+        "公司信息新增法定名称、公司 Logo、省份/州、城市、国家/地区字段，并用于 Organization 结构化数据",
+        "全局配置新增「线上环境 HTTPS」选项，与网站主域名拼接生成统一绝对地址",
+        "默认模板使用文档与使用手册同步更新；升级后请执行 php data/run_migrations.php（包含 data/migrate_20261230_company_org_fields.sql）"
+      ],
+      "package": "4.2.2/update.zip",
+      "size": 224628,
+      "sha256": "8ea5c591b113d9591014b20dd5fab649dc0670d3d059ac0aae15be363d56716a",
+      "file_count": 59
     }
   ]
 }
