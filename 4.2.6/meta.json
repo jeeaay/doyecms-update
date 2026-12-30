@@ -1,0 +1,18 @@
+{
+  "id": "4.2.6",
+  "version": "4.2.6",
+  "type": "archive",
+  "title": "DoyeCMS 4.2.6",
+  "update_time": "2026-12-30 17:32:03",
+  "content": [
+    "标签 URL 统一小写 slug + .html，展示文本保留原文，大小写/空格/短横线归一",
+    "静态标签页生成在 www/html/tag/<slug>.html，分页为 <slug>_N.html，支持路由 ?page=N 映射",
+    "中文、俄文等 Unicode 标签转小写并兼容 rawurlencode/rawurldecode 编解码",
+    "旧空格、大写、缺少 .html 或旧目录地址 301 跳转到规范地址",
+    "多语种语言切换、hreflang 与 Sitemap 同步使用小写 slug + .html，升级后建议清理缓存并重建静态页"
+  ],
+  "package": "4.2.6/update.zip",
+  "size": 97752,
+  "sha256": "c5ce13d817024df56dbc366363a06032d0b414c4e99da65a96edfb6676e359e0",
+  "file_count": 15
+}
