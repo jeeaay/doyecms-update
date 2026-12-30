@@ -1,0 +1,18 @@
+{
+  "id": "4.2.1",
+  "version": "4.2.1",
+  "type": "archive",
+  "title": "DoyeCMS 4.2.1",
+  "update_time": "2026-12-30 10:06:31",
+  "content": [
+    "公司信息新增 WhatsApp 字段：后台支持全数字号码（含区号）维护，模板新增 {doye:companywhatsapp} 标签并纳入多语言结构字段",
+    "新增数据库迁移 data/migrate_20261230_company_whatsapp.sql，升级后请执行 php data/run_migrations.php",
+    "远程同步后台管理改版：文件同步与远程服务器管理双标签页，新增/编辑服务器使用 Layui 弹窗表单，同步目标下拉统一为 Layui 风格",
+    "修复后台远程同步路由缺失导致的 404 问题，补全 admin/Sync 到 admin/system.Sync 路由映射",
+    "同步更新默认模板内置文档、使用文档与部署包；版本号更新至 4.2.1"
+  ],
+  "package": "4.2.1/update.zip",
+  "size": 47363,
+  "sha256": "97aa388d85c3946376d8fced2d52c4ffe1333e902025482257d29fea7b3b1152",
+  "file_count": 11
+}
