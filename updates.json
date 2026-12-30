@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "generated_at": "2026-12-30 15:41:46",
+  "generated_at": "2026-12-30 16:03:27",
   "packages": [
     {
       "id": "20261216145744",
@@ -404,6 +404,24 @@
       "size": 79344,
       "sha256": "a5dad0c896d446db63807f41bb36d9337c0f0c2c3024902bd47e86180ebb7e5a",
       "file_count": 12
+    },
+    {
+      "id": "4.2.4",
+      "version": "4.2.4",
+      "type": "archive",
+      "title": "DoyeCMS 4.2.4",
+      "update_time": "2026-12-30 16:03:27",
+      "content": [
+        "全站静态生成与分批生成计划新增标签聚合页，按语种与设备生成 tag/标签/index.html 及 page_N 分页",
+        "router.php 支持 /tag/标签?page=N 静态分页映射，未命中时回退动态标签页",
+        "新增多语种标签映射，用于标签页语言切换、hreflang 与 Sitemap 标签互链",
+        "Sitemap 自动收录各语种标签页与标签分页，静态生成与路由分层保持兼容",
+        "使用文档同步补充标签静态生成与多语种标签说明，升级后建议清理 runtime 缓存"
+      ],
+      "package": "4.2.4/update.zip",
+      "size": 74388,
+      "sha256": "9872990116b13dd8a7bf2f2ee04f36491ddf3ca8b5bbe8b0634e34c9255cb121",
+      "file_count": 14
     }
   ]
 }
