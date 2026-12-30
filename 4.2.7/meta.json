@@ -1,0 +1,17 @@
+{
+  "id": "4.2.7",
+  "version": "4.2.7",
+  "type": "archive",
+  "title": "DoyeCMS 4.2.7",
+  "update_time": "2026-12-30 17:36:55",
+  "content": [
+    "修复后台兼容模式表单 backurl 使用 ? 拼接导致第二个问号、路由校验返回 404 的问题",
+    "get_backurl() 与 get_btn_qs() 根据 url_index_path() 是否带查询串自动选择 & 或 ?",
+    "修复栏目修改、内容修改等表单提交与后台列表按钮回跳地址，普通/pathinfo 模式保持不变",
+    "升级后清理 runtime/cache 或后台缓存即可生效"
+  ],
+  "package": "4.2.7/update.zip",
+  "size": 37814,
+  "sha256": "7e28c325a6195f0504d3c56a01ddb4d2ef13d02a128f1d0c3610939155791b17",
+  "file_count": 6
+}
