@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "generated_at": "2026-12-30 15:16:10",
+  "generated_at": "2026-12-30 15:41:46",
   "packages": [
     {
       "id": "20261216145744",
@@ -386,6 +386,24 @@
       "size": 224628,
       "sha256": "8ea5c591b113d9591014b20dd5fab649dc0670d3d059ac0aae15be363d56716a",
       "file_count": 59
+    },
+    {
+      "id": "4.2.3",
+      "version": "4.2.3",
+      "type": "archive",
+      "title": "DoyeCMS 4.2.3",
+      "update_time": "2026-12-30 15:41:46",
+      "content": [
+        "新增标签聚合页跨栏目展示与可点击标签链接，默认进入 /tag/标签 列表",
+        "标签页支持专有列表模板 tags.html 与 tagstpl 参数，并显示当前标签名与页面标题",
+        "修复标签筛选、分页链接及 {sort:name}、{doye:tag} 输出，支持 {content:tags link=1} 与 [list:tags link=1]",
+        "默认标签列表模板改为左图右文字布局，使用 [list:isico]==1 判断无图不展示；文档同步新增标签列表模板示例",
+        "默认模板与使用文档同步更新，升级后建议清理 runtime 缓存"
+      ],
+      "package": "4.2.3/update.zip",
+      "size": 79344,
+      "sha256": "a5dad0c896d446db63807f41bb36d9337c0f0c2c3024902bd47e86180ebb7e5a",
+      "file_count": 12
     }
   ]
 }
