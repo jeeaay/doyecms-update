@@ -1,0 +1,18 @@
+{
+  "id": "4.2.11",
+  "version": "4.2.11",
+  "type": "archive",
+  "title": "DoyeCMS 4.2.11",
+  "update_time": "2026-12-31 11:31:43",
+  "content": [
+    "修复远程同步 HTTPS 请求未显式指定 CA 证书导致的连接失败，统一使用 core/cacert.pem",
+    "远端 manifest 支持扫描快照与游标分段处理，按数量与时间预算截断，避免重复全量扫描",
+    "后台同步对比改为 compareStart / compareStep 分步接口，前端 AJAX 持续推进并显示进度",
+    "本地差异状态写入改为 SQLite 事务批量提交，修复逐文件提交导致的长时间阻塞",
+    "兼容旧版远端同步接口，远端不支持扫描快照时自动回退分页模式"
+  ],
+  "package": "4.2.11/update.zip",
+  "size": 37474,
+  "sha256": "6539eff5c9d1bc7a0be18c5154637b7c24bd8fe451f4db521fefe80ceff7abfb",
+  "file_count": 12
+}
