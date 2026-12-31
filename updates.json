@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "generated_at": "2026-12-31 11:47:44",
+  "generated_at": "2026-12-31 12:55:59",
   "packages": [
     {
       "id": "20261216145744",
@@ -562,6 +562,24 @@
       "size": 87060,
       "sha256": "cac78f3b6996af0418c6ca9edcaf84dfcad8db2cb51dff891a5081d7121dbfa6",
       "file_count": 20
+    },
+    {
+      "id": "4.2.13",
+      "version": "4.2.13",
+      "type": "archive",
+      "title": "DoyeCMS 4.2.13",
+      "update_time": "2026-12-31 12:55:59",
+      "content": [
+        "增强统一缓存层：支持 TTL、原子自增、命名空间隔离、Redis/Memcache 故障自动回退文件缓存，优化 File 缓存格式并支持过期清理",
+        "新增 core/cron_tasks.json 轻量任务调度表与 TaskScheduler：支持任务优先级、时间窗/时区、任务级并发锁与共享互斥锁，移除全局 cron 锁",
+        "安全每日维护调整为每天北京时间 09:15，文件缓存过期清理调整为每天北京时间 10:35",
+        "微信 AccessToken/JsAPI Ticket、留言 IP 归属地缓存、留言接收人分配缓存统一迁移到 Cache API",
+        "升级后建议清理 runtime/cache、runtime/config、runtime/complile 并重新生成静态页"
+      ],
+      "package": "4.2.13/update.zip",
+      "size": 52854,
+      "sha256": "3f20e131c0ffb73127bdfda90fae28449301c59c224b02a2f1062da3fa8b99f4",
+      "file_count": 22
     }
   ]
 }
