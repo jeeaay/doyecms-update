@@ -1,0 +1,17 @@
+{
+  "id": "4.2.9",
+  "version": "4.2.9",
+  "type": "archive",
+  "title": "DoyeCMS 4.2.9",
+  "update_time": "2026-12-31 10:22:03",
+  "content": [
+    "清理废弃脚本与模板：移除 script/queue、script/migrate_www.php、template/demo 及默认模板未使用的旧栏目占位页",
+    "更新记录迁移至数据库表 update_log，新增 data/migrate_20261231_update_log.sql，移除根目录 update_apply.txt，老站点首次访问更新页面会自动导入旧记录",
+    "清理根目录数据库结构.sql 与开发测试文件，完善脚本目录说明文档",
+    "升级后请执行 php data/run_migrations.php 应用数据库迁移"
+  ],
+  "package": "4.2.9/update.zip",
+  "size": 28444,
+  "sha256": "ba82c3f82be4d848428a3b0bf0b34919f5e336a2d4cc4eb29676e2700e54b9be",
+  "file_count": 7
+}
