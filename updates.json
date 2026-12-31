@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "generated_at": "2026-12-31 11:31:43",
+  "generated_at": "2026-12-31 11:47:44",
   "packages": [
     {
       "id": "20261216145744",
@@ -544,6 +544,24 @@
       "size": 37474,
       "sha256": "6539eff5c9d1bc7a0be18c5154637b7c24bd8fe451f4db521fefe80ceff7abfb",
       "file_count": 12
+    },
+    {
+      "id": "4.2.12",
+      "version": "4.2.12",
+      "type": "archive",
+      "title": "DoyeCMS 4.2.12",
+      "update_time": "2026-12-31 11:47:44",
+      "content": [
+        "新增阿里云 CDN 证书管理、推送日志、到期提醒与定时检查，后台可配置并手动推送",
+        "新增 php doye cdn_cert 命令，支持证书检查与推送任务",
+        "远程同步开始对比前检查本地与远程版本，版本不一致时弹窗提示",
+        "远程版本较旧时可通过 API 自动更新远程；本地版本较旧时可直接更新本地或跳转在线更新页面",
+        "新增数据库迁移 data/migrate_20261231_cdn_cert.sql，升级后请执行 php data/run_migrations.php"
+      ],
+      "package": "4.2.12/update.zip",
+      "size": 87060,
+      "sha256": "cac78f3b6996af0418c6ca9edcaf84dfcad8db2cb51dff891a5081d7121dbfa6",
+      "file_count": 20
     }
   ]
 }
