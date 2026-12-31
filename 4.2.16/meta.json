@@ -1,0 +1,15 @@
+{
+  "id": "4.2.16",
+  "version": "4.2.16",
+  "type": "archive",
+  "title": "DoyeCMS 4.2.16",
+  "update_time": "2026-12-31 14:06:44",
+  "content": [
+    "修复 SyncClient 生成 API 签名路由未转小写导致 chunkInit 签名校验失败的问题",
+    "修复后后台推送可正常进入压缩包分片上传流程，避免回退旧 Sync/push 逐文件上传导致超时"
+  ],
+  "package": "4.2.16/update.zip",
+  "size": 17000,
+  "sha256": "54803d5b487fc82df62584d498109018d7e4cb0a21b0ac8b51074a11c770035f",
+  "file_count": 6
+}
