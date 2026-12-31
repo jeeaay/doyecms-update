@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "generated_at": "2026-12-31 14:35:14",
+  "generated_at": "2026-12-31 14:42:50",
   "packages": [
     {
       "id": "20261216145744",
@@ -647,6 +647,22 @@
       "size": 34024,
       "sha256": "4f75113e643a68a31b0f608e49679df83d9616caa9aae53d52e014571c86793f",
       "file_count": 7
+    },
+    {
+      "id": "4.2.18",
+      "version": "4.2.18",
+      "type": "archive",
+      "title": "DoyeCMS 4.2.18",
+      "update_time": "2026-12-31 14:42:50",
+      "content": [
+        "默认同步根目录自动包含项目级 helpers/ 目录，兼容已有站点旧配置",
+        "允许同步项目级 helpers/*.php 及模板级 template/<主题>/helpers/*.php、多语言/移动端 helpers",
+        "普通 PHP 文件、template/default/helpers、系统目录、点文件和路径穿越仍严格禁止"
+      ],
+      "package": "4.2.18/update.zip",
+      "size": 17031,
+      "sha256": "81039bcee43658eb474ff3bb1d63fedb471c870879c4109d2a401eb3c78d6534",
+      "file_count": 6
     }
   ]
 }
