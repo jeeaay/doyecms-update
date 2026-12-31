@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "generated_at": "2026-12-31 13:12:29",
+  "generated_at": "2026-12-31 13:59:45",
   "packages": [
     {
       "id": "20261216145744",
@@ -598,6 +598,24 @@
       "size": 37161,
       "sha256": "3a613f91484c40715354023d0dbc8b8590e7d7efa3d9c56b309bcd4bdba6f2cf",
       "file_count": 10
+    },
+    {
+      "id": "4.2.15",
+      "version": "4.2.15",
+      "type": "archive",
+      "title": "DoyeCMS 4.2.15",
+      "update_time": "2026-12-31 13:59:45",
+      "content": [
+        "新增同步压缩包分片上传 API：chunkInit / chunkUpload / chunkFinish，支持传入压缩包与解压目录",
+        "支持分片错误重试、断网重连、中断续传、整包 SHA-256 校验及冲突保护",
+        "后台远程推送支持本地压缩后前端 AJAX 分片调度上传并显示进度条，失败自动重试与断点续传",
+        "推送流程跳过远端完整清单对比并改为本地状态判断，优化同步页缓存差异加载、本地 Hash 预计算与按钮交互",
+        "JSON 接口响应头统一为 application/json，同步客户端启用 gzip 自动解压"
+      ],
+      "package": "4.2.15/update.zip",
+      "size": 49938,
+      "sha256": "b979c8cda49ef001c8577edd71f724ec3f2b1c71c18a25b5381a97928a11e151",
+      "file_count": 13
     }
   ]
 }
