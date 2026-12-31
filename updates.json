@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "generated_at": "2026-12-31 10:22:03",
+  "generated_at": "2026-12-31 10:58:39",
   "packages": [
     {
       "id": "20261216145744",
@@ -509,6 +509,23 @@
       "size": 28444,
       "sha256": "ba82c3f82be4d848428a3b0bf0b34919f5e336a2d4cc4eb29676e2700e54b9be",
       "file_count": 7
+    },
+    {
+      "id": "4.2.10",
+      "version": "4.2.10",
+      "type": "archive",
+      "title": "DoyeCMS 4.2.10",
+      "update_time": "2026-12-31 10:58:39",
+      "content": [
+        "新增项目级助手函数目录 helpers/*.php：启动阶段自动加载，覆盖前台、后台、API、静态生成、后台预览及 php doye cron / php doye sync 等上下文",
+        "加载规则：按文件名排序、仅加载第一层 PHP 普通文件并做路径边界校验；项目级 helper 先于主题 helper 加载，同名函数项目级优先；单个文件异常记录到 runtime/log/project_helper_YYYY-MM-DD.log",
+        "helpers/ 作为项目保留目录，更新包与主题更新不覆盖；部署包默认包含空 helpers/ 目录；同步更新使用文档与默认模板内置文档",
+        "升级后建议清理 runtime/cache、runtime/complile、runtime/config 并重新生成静态页面；本次更新无新增数据库迁移脚本"
+      ],
+      "package": "4.2.10/update.zip",
+      "size": 49186,
+      "sha256": "a680a1c7d277a5b3a4cdb9135522f232e25fd43f0eb907e72fac2cadcedcca06",
+      "file_count": 15
     }
   ]
 }
